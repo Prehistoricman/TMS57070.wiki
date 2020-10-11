@@ -1,0 +1,87 @@
+# Overview
+### Memories
+The 57070 uses a Harvard Architecture with 4 data buses. Each bus can act independently, allowing many combinations of parallel data operations, and each is assigned to its own data storage.
+
+External memory is supported in SRAM or DRAM form. The parallel data port has up to 12-bit addressing and 24-bit data, but not simultaneously. See the pin description in the 'TMS57070 basic info.pdf' document.
+
+### Arithmetic
+The 57070 has an ALU with two 24-bit output registers. There is also a multiply and accumulate unit (MAC) with two 52-bit output registers. The ALU and MAC both support saturation arithmetic.
+
+Arithmetic is fixed-point 2's complement. In any 24-bit word, there is one sign bit (the MSb) and 23 fractional bits; limiting the value to be in the range -1.0 <= x < +1.0. In the MAC's 52-bit word, there are 4 integer bits and 48 fractional bits and can thus count outside the range 24-bit range. The MAC has an output shifter to access those higher bits.
+
+### Serial audio I/O
+There are 2 input ports and 3 output ports, each having left and right channels. There are programmable controls for the data format.
+
+### Host interface
+The host interface is a serial interface to a host processor. The host processor is expected to upload the DSP's program and can manage its coefficient memory. There are separate input and output pins, and each has its own clock input.
+
+Using the host interface, the host processor can:
+* Send bulk data to PMEM
+* Send bulk data to CMEM
+* Pause the DSP
+* Query the DSP for data
+* Write to CMEM
+* Send data for PMEM update
+
+### Processor
+The 57070 core is specified to run at a maximum clock of 25MHz (40ns). There are 4 x 24-bit control registers that can configure the internal and external memories, the serial IO format, and arithmetic modes. The instruction set is custom made by TI in Japan, with long 32-bit instructions containing up to 2 opcodes. There is a 4-stage pipeline and a hardware stack with a depth of 4. Single instruction and multi-instruction loops can be pipelined using the special repeat instructions.
+
+### Debug
+There is a full JTAG port, as well as two emulation pins EMU0 and EMU1, and 4 test mode pins.
+
+# Memories
+TODO
+
+# Arithmetic
+## ALU
+The ALU contains a 24-bit arithmetic unit, an optional output clamp (saturation arithmetic), a latching overflow flag, an input negator, and two 24-bit output registers. Inputs to the ALU can come from the ALU itself, CMEM, DMEM, the MAC accumulators, and PMEM. The ALU can perform the following operations:
+* Addition and subtraction
+* Bitwise operations: OR, XOR, AND, NOT
+* Left and right shifts by 1
+* Compare
+
+## MAC
+The MAC unit consists of a 52-bit multiplier and accumulator, two 25-bit inputs, an optional output clamp, a latching overflow flag, an output negator, and two 52-bit output registers. Input to the MAC can come from CMEM, DMEM, and the ALU's accumulators. The MAC can perform the following operations:
+* Multiplication (signed and unsigned)
+* Multiplication and accumulation (signed and unsigned)
+* Left and right shifts by 1
+
+When an input is used in the unsigned mode, the value lies in the range 0 <= x < 2 where 0xFFFFFF is the largest value.
+
+# Serial audio I/O
+TODO
+
+# Host interface
+## Physical layer
+The host interface consists of the following pins:
+| Pin name | I/O | Purpose |
+|----------|:---:|---------|
+| ~CS      | I   | Host interface chip select |
+| HR       | I   | Serial data input |
+| HRBCK    | I   | Serial data input clock |
+| HRS      | I   | Serial data input frame sync (optional) |
+| HX       | O   | Serial data output |
+| HXBCK    | I   | Serial data output clock |
+| HXS      | I   | Serial data output frame sync (optional) |
+| HDIR     | I   | Serial data direction |
+| HBCKS    | I   | Host interface clock active edge select |
+
+~CS should be pulled low to activate the host interface. At this point, the DSP will respond to clocks on the HRBCK and HXBCK pins, and the HX output will become driven (TODO: needs confirmation).
+
+HBCKS low corresponds to a rising active clock edge, and high corresponds to a falling active clock edge.
+
+HDIR is low in typical applications and I don't know what it does.
+
+## Opcodes
+The host interface accepts an 8-bit opcode and may take some number of arguments.
+| Opcode | Operation | Arguments | Notes |
+|--------|-----------|-----------|-------|
+| 00     | Unknown, used in the Line6 POD |
+| 02     | PMEM word update | 1 x 32-bit program word, then the byte 0x10 | I don't know the purpose of the 0x10, but it is always used. Address is not specified and update is not immediate. TODO: explain this elsewhere |
+| 03     | CMEM word update | Any number of the following: 1 x 16-bit address, 1 x 24-bit data | |
+| 04     | Program PMEM | 4 x 24-bit control registers, then up to 512 x 32-bit words to write to PMEM | Not often used. |
+| 05     | Program CMEM | Up to 256 x 24-bit words to write to CMEM. | |
+| 08     | Appears to be a pause mode | None | Used in the Line6 POD. Mostly unexplored. Pause mode is existed upon further host interface activity. |
+| 0C     | Program PMEM and clear CMEM | 4 x 24-bit control registers, then up to 512 x 32-bit words to write to PMEM | Typically used before 05 opcode. |
+| 0D     | Program CMEM and clear PMEM | Up to 256 x 24-bit words to write to CMEM | Not often used. |
+| 10     | Receive from host interface register (HIR) | None | |
