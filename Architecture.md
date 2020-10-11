@@ -65,6 +65,8 @@ The host interface consists of the following pins:
 | HXS      | I   | Serial data output frame sync (optional) |
 | HDIR     | I   | Serial data direction |
 | HBCKS    | I   | Host interface clock active edge select |
+| ~DRDY    | O   | Active-low data ready flag |
+| ~EMPTY   | O   | Active-low data input buffer empty flag |
 
 ~CS should be pulled low to activate the host interface. At this point, the DSP will respond to clocks on the HRBCK and HXBCK pins, and the HX output will become driven (TODO: needs confirmation).
 
