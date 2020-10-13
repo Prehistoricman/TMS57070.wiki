@@ -74,6 +74,8 @@ HBCKS low corresponds to a rising active clock edge, and high corresponds to a f
 
 HDIR is low in typical applications and I don't know what it does.
 
+~DRDY is low when the DSP's program has output data to the HIR register that hasn't been read out yet. TODO: confirm this
+
 ## Opcodes
 The host interface accepts an 8-bit opcode and may take some number of arguments.
 | Opcode | Operation | Arguments | Notes |
@@ -87,3 +89,5 @@ The host interface accepts an 8-bit opcode and may take some number of arguments
 | 0C     | Program PMEM and clear CMEM | 4 x 24-bit control registers, then up to 512 x 32-bit words to write to PMEM | Typically used before 05 opcode. |
 | 0D     | Program CMEM and clear PMEM | Up to 256 x 24-bit words to write to CMEM | Not often used. |
 | 10     | Receive from host interface register (HIR) | None | |
+
+All bytes that are sent to and received from the DSP are in LSB-first format. In the case of multi-byte values, the MSbyte comes first.
