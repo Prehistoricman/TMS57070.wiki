@@ -91,3 +91,48 @@ The host interface accepts an 8-bit opcode and may take some number of arguments
 | 10     | Receive from host interface register (HIR) | None | |
 
 All bytes that are sent to and received from the DSP are in LSB-first format. In the case of multi-byte values, the MSbyte comes first.
+
+# Processor
+## Control registers
+Notation example:
+~~~~
+  0x123456 = 
+  12       34       56
+  00010010 00110100 01010110
+  byte 2   byte 1   byte 0
+  bit 0--^ bit 0--^ bit 0--^
+~~~~
+
+### CR0
+This register appears to be about the serial audio interface properties. The XP100 uses a value of 0xAA9BAD during programming.
+
+Byte 1
+* Bit 1 swaps the left/right inputs of AR1 (at least)
+* Bits 4 and 7 are some kind of output order (either byte order or bit order)
+
+Byte 2
+* Value doesn't appear to matter to the function of the XP100. Possibly this is for the other 2 input channels or the other 4 output channels.
+
+### CR1
+This register is related to the arithmetic units. The XP100 uses a value of 0x810100 during programming.
+
+Byte 0
+* Bit 0 is the latched accumulator overflow flag
+* Bit 1 is related to the accumulator
+* Bit 2 could be "was the last accumulator result zero?"
+* Bit 3 could be "was the last multiply result zero?"
+* Bits 4/5/6 are related to MAC overflow
+
+Byte 1
+* Bit 0 is the accumulator overflow clamp enable (AOVM)
+* Bit 2 is related to MAC overflow
+* Bits 5 and 4 determine the MAC output shifter mode (MOSM)
+** 0 = 0 shift
+** 1 = 2-bit left shift
+** 2 = 4-bit left shift
+** 3 = 8-bit right shift
+
+Byte 2
+* Bit 0 is the MAC overflow clamp enable (MOVM)
+* Bit 3 selects between DMEM and CMEM for memory extension
+* Bit 4 enables memory extension via GMEM
