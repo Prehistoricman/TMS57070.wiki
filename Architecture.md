@@ -94,7 +94,7 @@ All bytes that are sent to and received from the DSP are in LSB-first format. In
 
 # Processor
 ## Control registers
-Notation example:
+Byte/bit position notation example:
 ~~~~
   0x123456 = 
   12       34       56
@@ -126,13 +126,34 @@ Byte 0
 Byte 1
 * Bit 0 is the accumulator overflow clamp enable (AOVM)
 * Bit 2 is related to MAC overflow
-* Bits 5 and 4 determine the MAC output shifter mode (MOSM)
-** 0 = 0 shift
-** 1 = 2-bit left shift
-** 2 = 4-bit left shift
-** 3 = 8-bit right shift
+* Bits 5:4 determine the MAC output shifter mode (MOSM)
+  * 0 = 0 shift
+  * 1 = 2-bit left shift
+  * 2 = 4-bit left shift
+  * 3 = 8-bit right shift
 
 Byte 2
 * Bit 0 is the MAC overflow clamp enable (MOVM)
 * Bit 3 selects between DMEM and CMEM for memory extension
 * Bit 4 enables memory extension via GMEM
+
+### CR2
+This register is for interrupt masking. The XP100 uses a value of 0x32FA00 during programming.
+
+Byte 1
+* Bit 0 enables the ARI1 interrupt when cleared (audio sample on the right channel 1 ready)
+* Bit 2 enables the host interface interrupt when cleared
+* Bit 3 enables the INT1 interrupt when cleared (external interrupt)
+* Bit 4 enables the ARI2 interrupt when cleared (audio sample on the left channel 1 ready)
+
+### CR3
+This register controls the data and address bus sizes for external memory. The XP100 uses a value of 0xE60000 during programming.
+
+Byte 2
+* Bit 0 controls the external RAM word width (0 = 16-bit, 1 = 24-bit)
+* Bits 2:1 control the external RAM bus width
+  * 0 = 4-bit
+  * 1 = 8-bit
+  * 2 = 12-bit
+  * 3 = 16-bit
+  * A wider bus results in faster reading from XMEM
