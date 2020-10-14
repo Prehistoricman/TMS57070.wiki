@@ -7,7 +7,7 @@ External memory is supported in SRAM or DRAM form. The parallel data port has up
 ### Arithmetic
 The 57070 has an ALU with two 24-bit output registers. There is also a multiply and accumulate unit (MAC) with two 52-bit output registers. The ALU and MAC both support saturation arithmetic.
 
-Arithmetic is fixed-point 2's complement. In any 24-bit word, there is one sign bit (the MSb) and 23 fractional bits; limiting the value to be in the range -1.0 <= x < +1.0. In the MAC's 52-bit word, there are 4 integer bits and 48 fractional bits and can thus count outside the range 24-bit range. The MAC has an output shifter to access those higher bits.
+Arithmetic is fixed-point 2's complement. In any 24-bit word, there is one sign bit (the MSb) and 23 fractional bits; limiting the value to be in the range -1.0 <= x < +1.0. In the MAC's 52-bit word, there are 4 integer bits and 48 fractional bits and can thus count outside the 24-bit range. The MAC has an output shifter to allow access to those higher bits.
 
 ### Serial audio I/O
 There are 2 input ports and 3 output ports, each having left and right channels. There are programmable controls for the data format.
