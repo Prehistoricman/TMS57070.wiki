@@ -88,7 +88,7 @@ The host interface accepts an 8-bit opcode and may take some number of arguments
 | 08     | Appears to be a pause mode | None | Used in the Line6 POD. Mostly unexplored. Pause mode is existed upon further host interface activity. |
 | 0C     | Program PMEM and clear CMEM | 4 x 24-bit control registers, then up to 512 x 32-bit words to write to PMEM | Typically used before 05 opcode. |
 | 0D     | Program CMEM and clear PMEM | Up to 256 x 24-bit words to write to CMEM | Not often used. |
-| 10     | Receive from host interface register (HIR) | None | |
+| 10     | Trigger host interface interrupt (HIR) | None | |
 
 All bytes that are sent to and received from the DSP are in LSB-first format. In the case of multi-byte values, the MSbyte comes first.
 
@@ -141,10 +141,10 @@ Byte 2
 This register is for interrupt masking. The XP100 uses a value of 0x32FA00 during programming.
 
 Byte 1
-* Bit 0 enables the ARI1 interrupt when cleared (audio sample on the right channel 1 ready)
+* Bit 0 enables the ARI1 interrupt when cleared (audio samples on port 1 ready)
 * Bit 2 enables the host interface interrupt when cleared
 * Bit 3 enables the INT1 interrupt when cleared (external interrupt)
-* Bit 4 enables the ARI2 interrupt when cleared (audio sample on the left channel 1 ready)
+* Bit 4 enables the ARI2 interrupt when cleared (audio samples on port 2 ready)
 
 ### CR3
 This register controls the data and address bus sizes for external memory. The XP100 uses a value of 0xE60000 during programming.
@@ -157,3 +157,34 @@ Byte 2
   * 2 = 12-bit
   * 3 = 16-bit
   * A wider bus results in faster reading from XMEM
+
+## Interrupt vectors
+| Vector | Address (hex) | Notes |
+|--------|---------------|-------|
+| RESET | 00 |
+| ARI1 | 01 | Serial audio input buffer on port 1 (pin AR1) ready |
+| ARI2 | 02 | Serial audio input buffer on port 2 (pin AR2) ready |
+| HIR | 05 | Host interface request interrupt |
+| INT1 | 06 | External interrupt 1 |
+| ??? | 09 | Last interrupt vector |
+
+Typically, a vector that is used will have a jump instruction on it to go to the interrupt handler. Any vector that is unused usually jumps to an infinite loop, but this is not necessary.
+
+There is a limited amount of state that the hardware can store and restore when handling an interrupt. For example, it does not store the accumulator values (according to code snippets), but it does store the CA register values. TODO: which exactly are stored?
+
+The hardware stack has 4 levels. It's not clear if this is just for storing return addresses of calls, or if it stores register states in the case of overlapping interrupt handling.
+
+## Registers
+| Register name | Width (bits) | Purpose |
+|---------------|--------------|---------|
+| CA1 & CA2 | 12 | CMEM addressing registers. These are used in the indirect CMEM addressing modes and can be post-incremented with either 1 or CIR1 or CIR2 values |
+| CIR1 & CIR2 | 12 | CMEM address incrementing registers. These can be used to modify the CMEM pointers mentioned above. |
+| DA1 & DA2 | 12 | DMEM addressing registers. These are used in the indirect DMEM addressing modes and can be post-incremented with either 1 or DIR1 or DIR2 values |
+| DIR1 & DIR2 | 12 | DMEM address incrementing registers. These can be used to modify the DMEM pointers mentioned above. |
+| ACC1 & ACC2 | 24 | ALU accumulators. |
+| MACC1 & MACC2 | 52 | MAC accumulators. When referenced in loads and stores, this refers to the upper 24 bits of the MACCs. |
+| MACC1L & MACC2L | 24 | Notation for the lower 24 bits of the MACCs. |
+| CR0, CR1, CR2, CR3 | 24 | Control registers. |
+| AR1R & AR1L | 24 | Serial audio input registers, port 1, right and left. |
+| AR2R & AR2L | 24 | Serial audio input registers, port 2, right and left. |
+| XRD | 24 | External memory read register. This contains the contents of the last read from XMEM. |
