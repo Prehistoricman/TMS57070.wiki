@@ -19,4 +19,5 @@ Category 2:
 |-|Primary opcode|Primary arguments|???|Addressing|
 |-|--------------|-----------------|---|----------|
 |bits|31:24|23:19|??|13:0|
+
 It's hard to make any sort of generalisations about category 2 instructions as most are not used in the wild. Many that are known load immediate data and thus don't have addressing.
