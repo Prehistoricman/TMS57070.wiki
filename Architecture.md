@@ -187,4 +187,7 @@ The hardware stack has 4 levels. It's not clear if this is just for storing retu
 | CR0, CR1, CR2, CR3 | 24 | Control registers. |
 | AR1R & AR1L | 24 | Serial audio input registers, port 1, right and left. |
 | AR2R & AR2L | 24 | Serial audio input registers, port 2, right and left. |
+| AX1R & AX1L | 24 | Serial audio output registers, port 1, right and left. |
+| AX2R & AX2L | 24 | Serial audio output registers, port 2, right and left. |
+| AX3R & AX3L | 24 | Serial audio output registers, port 3, right and left. |
 | XRD | 24 | External memory read register. This contains the contents of the last read from XMEM. |
