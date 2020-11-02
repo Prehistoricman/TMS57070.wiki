@@ -149,6 +149,10 @@ Byte 1
 ### CR3
 This register controls the data and address bus sizes for external memory. The XP100 uses a value of 0xE00000 during programming.
 
+The following combinations are not allowed:
+* 24-bit wide data and 16-bit wide bus
+* 16-bit wide data and 12-bit wide bus
+
 Byte 2
 * Bit 0 controls the external RAM word width (0 = 16-bit, 1 = 24-bit)
 * Bits 2:1 control the external RAM bus width
