@@ -147,7 +147,7 @@ Byte 1
 * Bit 4 enables the ARI2 interrupt when cleared (audio samples on port 2 ready)
 
 ### CR3
-This register controls the data and address bus sizes for external memory. The XP100 uses a value of 0xE60000 during programming.
+This register controls the data and address bus sizes for external memory. The XP100 uses a value of 0xE00000 during programming.
 
 Byte 2
 * Bit 0 controls the external RAM word width (0 = 16-bit, 1 = 24-bit)
