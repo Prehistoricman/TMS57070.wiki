@@ -195,3 +195,4 @@ The hardware stack has 4 levels. It's not clear if this is just for storing retu
 | AX2R & AX2L | 24 | Serial audio output registers, port 2, right and left. |
 | AX3R & AX3L | 24 | Serial audio output registers, port 3, right and left. |
 | XRD | 24 | External memory read register. This contains the contents of the last read from XMEM. |
+| HIR | 24 | Host interface register. The DSP sets this and it can be read out over the host interface. |
