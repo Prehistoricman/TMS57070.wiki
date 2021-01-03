@@ -41,12 +41,12 @@ The ALU contains a 24-bit arithmetic unit, an optional output clamp (saturation 
 * Compare
 
 ## MAC
-The MAC unit consists of a 52-bit multiplier and accumulator, two 25-bit inputs, an optional output clamp, a latching overflow flag, an output negator, and two 52-bit output registers. Input to the MAC can come from CMEM, DMEM, and the ALU's accumulators. The MAC can perform the following operations:
+The MAC unit consists of a 52-bit multiplier and accumulator, two 25-bit inputs, an optional output clamp, a latching overflow flag, an output negator, an output shifter, and two 52-bit output registers. Input to the MAC can come from CMEM, DMEM, and the ALU's accumulators. The MAC can perform the following operations:
 * Multiplication (signed and unsigned)
 * Multiplication and accumulation (signed and unsigned)
 * Left and right shifts by 1
 
-When an input is used in the unsigned mode, the value lies in the range 0 <= x < 2 where 0xFFFFFF is the largest value.
+When an input is used in the unsigned mode, the value lies in the range 0.0 <= x < 2.0 where 0xFFFFFF is the largest value. Otherwise, the range is -1.0 <= x < +1.0.
 
 # Serial audio I/O
 TODO
@@ -83,11 +83,11 @@ The host interface accepts an 8-bit opcode and may take some number of arguments
 | 00     | Unknown, used in the Line6 POD |
 | 02     | PMEM word update | 1 x 32-bit program word | Often proceeds a '10' opcode to perform the update. Address is not specified and update is not immediate. TODO: explain this elsewhere |
 | 03     | CMEM word update | Any number of the following: 1 x 16-bit address, 1 x 24-bit data | |
-| 04     | Program PMEM | 4 x 24-bit control registers, then up to 512 x 32-bit words to write to PMEM | Not often used. |
-| 05     | Program CMEM | Up to 256 x 24-bit words to write to CMEM. | |
+| 04     | Program PMEM and RESET | 4 x 24-bit control registers, then up to 512 x 32-bit words to write to PMEM | Not often used. |
+| 05     | Program CMEM and RESET | Up to 256 x 24-bit words to write to CMEM. | |
 | 08     | Appears to be a pause mode | None | Used in the Line6 POD. Mostly unexplored. Pause mode is exited upon further host interface activity. |
-| 0C     | Program PMEM and clear CMEM | 4 x 24-bit control registers, then up to 512 x 32-bit words to write to PMEM | Typically used before 05 opcode. |
-| 0D     | Program CMEM and clear PMEM | Up to 256 x 24-bit words to write to CMEM | Not often used. |
+| 0C     | Program PMEM, clear CMEM, and RESET | 4 x 24-bit control registers, then up to 512 x 32-bit words to write to PMEM | Typically used before 05 opcode. |
+| 0D     | Program CMEM, clear PMEM, and RESET | Up to 256 x 24-bit words to write to CMEM | Not often used. |
 | 10     | Trigger host interface interrupt (HIR) | None | Application can do whatever it wants here, such as PMEM update or CMEM read-out. |
 
 All bytes that are sent to and received from the DSP are in LSB-first format. In the case of multi-byte values, the MSbyte comes first.
@@ -124,27 +124,48 @@ Byte 0
 * Bits 4/5/6 are related to MAC overflow
 
 Byte 1
-* Bit 0 is the accumulator overflow clamp enable (AOVM)
+* Bit 0 'AOVM' is the accumulator overflow clamp enable
 * Bit 2 is related to MAC overflow
-* Bits 5:4 determine the MAC output shifter mode (MOSM)
+* Bits 5:4 'MOSM' determine the MAC output shifter mode
   * 0 = 0 shift
   * 1 = 2-bit left shift
   * 2 = 4-bit left shift
   * 3 = 8-bit right shift
 
 Byte 2
-* Bit 0 is the MAC overflow clamp enable (MOVM)
+* Bit 0 'MOVM' is the MAC overflow clamp enable
 * Bit 3 selects between DMEM and CMEM for memory extension
 * Bit 4 enables memory extension via GMEM
+* Bit 5 disables DMEM circular addressing
+* Bit 7 disables CMEM circular addressing
 
 ### CR2
-This register is for interrupt masking. The XP100 uses a value of 0x32FA00 during programming.
+This register is for interrupt handling. The XP100 uses a value of 0x30FF00 during programming.
 
-Byte 1
-* Bit 0 enables the ARI1 interrupt when cleared (audio samples on port 1 ready)
-* Bit 2 enables the host interface interrupt when cleared
-* Bit 3 enables the INT1 interrupt when cleared (external interrupt)
-* Bit 4 enables the ARI2 interrupt when cleared (audio samples on port 2 ready)
+Byte 0 - interrupt flags
+* Set high by the hardware when there is an IRQ. Read back as zero if you set them (and the interrupt handler doesn't get called)
+* Bit 0 ARI1 interrupt flag
+* Bit 1 ARI1A interrupt flag
+* Bit 2 host interface interrupt flag
+* Bit 4 ARI2 interrupt flag
+* Bit 5 ARI2A interrupt flag
+
+Byte 1 - interrupt enables
+* Bit 0 enables the ARI1 interrupt when cleared
+* Bit 1 enables the ARI1A interrupt when cleared
+* Bit 2 enables the host HIR when cleared
+* Bit 3 enables the INT1 interrupt when cleared
+* Bit 4 enables the ARI2 interrupt when cleared
+* Bit 5 enables the ARI2A interrupt when cleared
+
+Byte 2
+* Bit 1 'FREE' When set, interrupts waiting for service are free to execute
+  * Cleared on reset
+  * Program must assert this bit to escape reset handler and service interrupts
+  * HIISR causes interference/CMEM destruction if this bit is set during the ARISR
+* Bit 2 When set, causes volume increase (on both channels)
+* Bit 4 Has to be set for everything to function normally... related to XMEM
+* Bit 6 When set, causes volume decrease on left channel
 
 ### CR3
 This register controls the data and address bus sizes for external memory. The XP100 uses a value of 0xE00000 during programming.
@@ -168,13 +189,17 @@ Byte 2
 | RESET | 00 |
 | ARI1 | 01 | Serial audio input buffer on port 1 (pin AR1) ready |
 | ARI2 | 02 | Serial audio input buffer on port 2 (pin AR2) ready |
+| ARI1A | 03 | Serial audio input buffer on port 1 (pin AR1) ready (alternate) |
+| ARI1A | 04 | Serial audio input buffer on port 1 (pin AR1) ready (alternate) |
 | HIR | 05 | Host interface request interrupt |
 | INT1 | 06 | External interrupt 1 |
 | ??? | 09 | Last interrupt vector |
 
 Typically, a vector that is used will have a jump instruction on it to go to the interrupt handler. Any vector that is unused usually jumps to an infinite loop, but this is simply auto-generated code (and not necessary).
 
-The RESET vector usually jumps to an instruction that will set the FREE bit of CR2 and then an infinite loop. This is so that the DSP can sit idle in the loop when not servicing an interrupt and that loop can be interrupted.
+RESET counts as an interrupt, and therefore clears the FREE bit. Thus, the RESET vector usually jumps to an instruction that will set the FREE bit of CR2 and then an infinite loop. This is so that the DSP can sit in the loop when not servicing an interrupt and that loop can be interrupted.
+
+The alternative interrupts have an unknown purpose. They are related to the AR1 and AR2 buffers for sure, but arrive slightly earlier. Possibly one is buffer not empty and the other buffer full?
 
 The hardware stack has 4 levels for storing return addresses of calls. TODO: Move this info because it's unrelated to interrupt vectors.
 
