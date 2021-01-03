@@ -172,11 +172,11 @@ Byte 2
 | INT1 | 06 | External interrupt 1 |
 | ??? | 09 | Last interrupt vector |
 
-Typically, a vector that is used will have a jump instruction on it to go to the interrupt handler. Any vector that is unused usually jumps to an infinite loop, but this is not necessary.
+Typically, a vector that is used will have a jump instruction on it to go to the interrupt handler. Any vector that is unused usually jumps to an infinite loop, but this is simply auto-generated code (and not necessary).
 
-There is a limited amount of state that the hardware can store and restore when handling an interrupt. For example, it does not store the accumulator values (according to code snippets), but it does store the CA register values. TODO: which exactly are stored?
+The RESET vector usually jumps to an instruction that will set the FREE bit of CR2 and then an infinite loop. This is so that the DSP can sit idle in the loop when not servicing an interrupt and that loop can be interrupted.
 
-The hardware stack has 4 levels. It's not clear if this is just for storing return addresses of calls, or if it stores register states in the case of overlapping interrupt handling.
+The hardware stack has 4 levels for storing return addresses of calls. TODO: Move this info because it's unrelated to interrupt vectors.
 
 ## Registers
 | Register name | Width (bits) | Purpose |
