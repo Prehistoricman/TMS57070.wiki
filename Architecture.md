@@ -106,8 +106,10 @@ Byte/bit position notation example:
 ### CR0
 This register appears to be about the serial audio interface properties. The XP100 uses a value of 0xAA9BAD during programming.
 
+Byte 0
+* Bit 4 swaps the left/right inputs of AR1 and AR2 OR it's some kind of mono mode
+
 Byte 1
-* Bit 1 swaps the left/right inputs of AR1 (at least)
 * Bits 4 and 7 are some kind of output order (either byte order or bit order)
 
 Byte 2
