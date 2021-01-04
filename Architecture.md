@@ -80,8 +80,8 @@ HDIR is low in typical applications and I don't know what it does.
 The host interface accepts an 8-bit opcode and may take some number of arguments.
 | Opcode | Operation | Arguments | Notes |
 |--------|-----------|-----------|-------|
-| 00     | Unknown, used in the Line6 POD |
-| 02     | PMEM word update | 1 x 32-bit program word | Often proceeds a '10' opcode to perform the update. Address is not specified and update is not immediate. TODO: explain this elsewhere |
+| 00     | Unknown | | Used in the Line6 POD |
+| 02     | PMEM word update | 1 x 32-bit program word | Often precedes a '10' opcode to perform the update. Address is not specified and update is not immediate. TODO: explain this elsewhere |
 | 03     | CMEM word update | Any number of the following: 1 x 16-bit address, 1 x 24-bit data | |
 | 04     | Program PMEM and RESET | 4 x 24-bit control registers, then up to 512 x 32-bit words to write to PMEM | Not often used. |
 | 05     | Program CMEM and RESET | Up to 256 x 24-bit words to write to CMEM. | |
