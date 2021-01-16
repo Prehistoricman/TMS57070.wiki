@@ -138,8 +138,8 @@ Byte 2
 * Bit 0 'MOVM' is the MAC overflow clamp enable
 * Bit 3 selects between DMEM and CMEM for memory extension
 * Bit 4 enables memory extension via GMEM
-* Bit 5 disables DMEM circular addressing
-* Bit 7 disables CMEM circular addressing
+* Bit 5 'LDMEM' disables DMEM circular addressing
+* Bit 7 'LCMEM' disables CMEM circular addressing
 
 ### CR2
 This register is for interrupt handling. The XP100 uses a value of 0x30FF00 during programming.
