@@ -24,20 +24,22 @@ It's hard to make any sort of generalisations about category 2 instructions as m
 
 ## Opcode map
 Where 'M' means MAC accumulator, 'A' means ALU accumulator, 'D' means DMEM, 'C' means CMEM, 'ixx' means immediate. Instructions marked ? are used in known programs, but the exact function is unknown.
+
 |-|x0|x1|x2|x3|x4|x5|x6|x7|x8|x9|xA|xB|xC|xD|xE|xF|
-|0x|NOP||||MOVU D, A|MOVU C, A|MOVU A, A|MOVU M, A|CPML D, A|CPML C, A|CPML A|CPLM M, A|||||
-|1x|MOV D, A|MOV C, A|MOV A, A|MOV M, A|INC D, A|INC C, A|INC A|INC M, A|DEC D, A|DEC  C, A|DEC A|DEC M, A|SHACC|ZACC|?|ZACC?|
-|2x|ADD D, A|ADD D, M, A|ADD C, A|ADD C, M, A|SUB D, A|SUB D, M, A|SUB C, A|SUB C, M, A|AND D, A|AND A, A|AND C, A|AND M, A|OR D, A|OR  A, A|OR C, A|OR M, A|
-|3x|XOR D, A|XOR  A, A|XOR C, A|XOR M, A|CMP A, D|CMP M, D|CMP A, C|CMP M, C|?|WRE/RDE|||ADD C, D, A|AND C, D, A|XOR C, D, A||
-|4x|MPY C, A|MPY C, A|MPY C, D|SHM D, M|MPY C, A|MPY C, A|MPY C, D|SHM D, M|MPY C, A|MPY C, A|MPY C, D|SHM D, M|MPY C, A|MPY C, A|MPY C, D|SHM D, M|
-|5x|MAC C, A|MAC C, A|MAC D, A|MAC D, A|||||||||MAC C, A|MAC C, A|MAC D, A|MAC D, A|
-|6x|MPY C, A|MPY C, A|MPY D, A|MPY D, A|||||||||MAC C, D|MAC C, D|MAC C, D|MAC C, D|
-|7x|MPY ?||SHMAC|ZMACC?|ZMACC||||LMH D/A|LMH C/A|LMHC D/A|LMHC C/A|LML D/A|LML C/A|||
-|8x|?|||||||?|||?||||||
-|9x|?|?||?|||||||||?|?|||
-|Ax|||?||?||?||||||||||
-|Bx|||||?||?|||?|||||?||
-|Cx||MOV i12, x|MOV i12, i12, DA|MOV i12, i12, CA|MOV i12, i12, DIR|MOV i12, i12, CIR|?|?|?||MOV i24, A|MOV i24, A|MOV i24, CR0|MOV i24, CR1|MOV i24, CR2|MOV i24, CR3|
-|Dx|||||||||?|?|||||||
-|Ex|RPTK||||RPTB||||||||RET||RETI||
-|Fx|JMP|JMP|JMP|JMP|JMP|JMP|||CALL|CALL|CALL|CALL|CALL|CALL|CALL|CALL|
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+|0x|<sub>NOP</sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub>MOVU D, A</sub>|<sub>MOVU C, A</sub>|<sub>MOVU A, A</sub>|<sub>MOVU M, A</sub>|<sub>CPML D, A</sub>|<sub>CPML C, A</sub>|<sub>CPML A</sub>|<sub>CPLM M, A</sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub>
+|1x|<sub>MOV D, A</sub>|<sub>MOV C, A</sub>|<sub>MOV A, A</sub>|<sub>MOV M, A</sub>|<sub>INC D, A</sub>|<sub>INC C, A</sub>|<sub>INC A</sub>|<sub>INC M, A</sub>|<sub>DEC D, A</sub>|<sub>DEC  C, A</sub>|<sub>DEC A</sub>|<sub>DEC M, A</sub>|<sub>SHACC</sub>|<sub>ZACC</sub>|<sub>?</sub>|<sub>ZACC?</sub>|<sub>
+|2x|<sub>ADD D, A</sub>|<sub>ADD D, M, A</sub>|<sub>ADD C, A</sub>|<sub>ADD C, M, A</sub>|<sub>SUB D, A</sub>|<sub>SUB D, M, A</sub>|<sub>SUB C, A</sub>|<sub>SUB C, M, A</sub>|<sub>AND D, A</sub>|<sub>AND A, A</sub>|<sub>AND C, A</sub>|<sub>AND M, A</sub>|<sub>OR D, A</sub>|<sub>OR  A, A</sub>|<sub>OR C, A</sub>|<sub>OR M, A</sub>|<sub>
+|3x|<sub>XOR D, A</sub>|<sub>XOR  A, A</sub>|<sub>XOR C, A</sub>|<sub>XOR M, A</sub>|<sub>CMP A, D</sub>|<sub>CMP M, D</sub>|<sub>CMP A, C</sub>|<sub>CMP M, C</sub>|<sub>?</sub>|<sub>WRE/RDE</sub>|<sub></sub>|<sub></sub>|<sub>ADD C, D, A</sub>|<sub>AND C, D, A</sub>|<sub>XOR C, D, A</sub>|<sub></sub>|<sub>
+|4x|<sub>MPY C, A</sub>|<sub>MPY C, A</sub>|<sub>MPY C, D</sub>|<sub>SHM D, M</sub>|<sub>MPY C, A</sub>|<sub>MPY C, A</sub>|<sub>MPY C, D</sub>|<sub>SHM D, M</sub>|<sub>MPY C, A</sub>|<sub>MPY C, A</sub>|<sub>MPY C, D</sub>|<sub>SHM D, M</sub>|<sub>MPY C, A</sub>|<sub>MPY C, A</sub>|<sub>MPY C, D</sub>|<sub>SHM D, M</sub>|<sub>
+|5x|<sub>MAC C, A</sub>|<sub>MAC C, A</sub>|<sub>MAC D, A</sub>|<sub>MAC D, A</sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub>MAC C, A</sub>|<sub>MAC C, A</sub>|<sub>MAC D, A</sub>|<sub>MAC D, A</sub>|<sub>
+|6x|<sub>MPY C, A</sub>|<sub>MPY C, A</sub>|<sub>MPY D, A</sub>|<sub>MPY D, A</sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub>MAC C, D</sub>|<sub>MAC C, D</sub>|<sub>MAC C, D</sub>|<sub>MAC C, D</sub>|<sub>
+|7x|<sub>MPY ?</sub>|<sub></sub>|<sub>SHMAC</sub>|<sub>ZMACC?</sub>|<sub>ZMACC</sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub>LMH D/A</sub>|<sub>LMH C/A</sub>|<sub>LMHC D/A</sub>|<sub>LMHC C/A</sub>|<sub>LML D/A</sub>|<sub>LML C/A</sub>|<sub></sub>|<sub></sub>|<sub>
+|8x|<sub>?</sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub>?</sub>|<sub></sub>|<sub></sub>|<sub>?</sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub>
+|9x|<sub>?</sub>|<sub>?</sub>|<sub></sub>|<sub>?</sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub>?</sub>|<sub>?</sub>|<sub></sub>|<sub></sub>|<sub>
+|Ax|<sub></sub>|<sub></sub>|<sub>?</sub>|<sub></sub>|<sub>?</sub>|<sub></sub>|<sub>?</sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub>
+|Bx|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub>?</sub>|<sub></sub>|<sub>?</sub>|<sub></sub>|<sub></sub>|<sub>?</sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub>?</sub>|<sub></sub>|<sub>
+|Cx|<sub></sub>|<sub>MOV i12, x</sub>|<sub>MOV i12, i12, DA</sub>|<sub>MOV i12, i12, CA</sub>|<sub>MOV i12, i12, DIR</sub>|<sub>MOV i12, i12, CIR</sub>|<sub>?</sub>|<sub>?</sub>|<sub>?</sub>|<sub></sub>|<sub>MOV i24, A</sub>|<sub>MOV i24, A</sub>|<sub>MOV i24, CR0</sub>|<sub>MOV i24, CR1</sub>|<sub>MOV i24, CR2</sub>|<sub>MOV i24, CR3</sub>|<sub>
+|Dx|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub>?</sub>|<sub>?</sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub>
+|Ex|<sub>RPTK</sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub>RPTB</sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub>RET</sub>|<sub></sub>|<sub>RETI</sub>|<sub></sub>|<sub>
+|Fx|<sub>JMP</sub>|<sub>JMP</sub>|<sub>JMP</sub>|<sub>JMP</sub>|<sub>JMP</sub>|<sub>JMP</sub>|<sub></sub>|<sub></sub>|<sub>CALL</sub>|<sub>CALL</sub>|<sub>CALL</sub>|<sub>CALL</sub>|<sub>CALL</sub>|<sub>CALL</sub>|<sub>CALL</sub>|<sub>CALL</sub>|<sub>
