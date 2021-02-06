@@ -192,7 +192,7 @@ Byte 2
 | ARI1 | 01 | Serial audio input buffer on port 1 (pin AR1) ready |
 | ARI2 | 02 | Serial audio input buffer on port 2 (pin AR2) ready |
 | ARI1A | 03 | Serial audio input buffer on port 1 (pin AR1) ready (alternate) |
-| ARI1A | 04 | Serial audio input buffer on port 1 (pin AR1) ready (alternate) |
+| ARI2A | 04 | Serial audio input buffer on port 2 (pin AR2) ready (alternate) |
 | HIR | 05 | Host interface request interrupt |
 | INT1 | 06 | External interrupt 1 |
 | ??? | 09 | Last interrupt vector |
