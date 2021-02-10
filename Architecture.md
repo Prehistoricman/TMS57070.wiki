@@ -119,10 +119,10 @@ Byte 2
 This register is related to the arithmetic units. The XP100 uses a value of 0x810100 during programming.
 
 Byte 0
-* Bit 0 is the latched accumulator overflow flag
+* Bit 0 'AOV' is the latched accumulator overflow flag
 * Bit 1 is related to the accumulator
-* Bit 2 could be "was the last accumulator result zero?"
-* Bit 3 could be "was the last multiply result zero?"
+* Bit 2 'ACCZ' is the accumulator zero flag
+* Bit 3 'ACCN' is the accumulator negative flag
 * Bits 4/5/6 are related to MAC overflow
 
 Byte 1
