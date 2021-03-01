@@ -126,6 +126,7 @@ Byte 0
 * Bit 4 'MOV' is the MACC overflow flag
 * Bit 5 'MOVL' is the latched MACC overflow flag
 * Bit 6 'MOVR' is the MACC range overflow flag (MAC is < -1.0 or > 1.0)
+
 Bits 4 and 5 are set when the MACC is read as overflowed or when the full 52-bit value overflows/saturates.
 
 Byte 1
