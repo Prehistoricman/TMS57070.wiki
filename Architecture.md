@@ -119,11 +119,14 @@ Byte 2
 This register is related to the arithmetic units. The XP100 uses a value of 0x810100 during programming.
 
 Byte 0
-* Bit 0 'AOV' is the latched accumulator overflow flag
-* Bit 1 is related to the accumulator
+* Bit 0 'AOV' is the accumulator overflow flag
+* Bit 1 'AOVL' is the latched accumulator overflow flag
 * Bit 2 'ACCZ' is the accumulator zero flag
 * Bit 3 'ACCN' is the accumulator negative flag
-* Bits 4/5/6 are related to MAC overflow
+* Bit 4 'MOV' is the MACC overflow flag
+* Bit 5 'MOVL' is the latched MACC overflow flag
+* Bit 6 'MOVR' is the MACC range overflow flag (MAC is < -1.0 or > 1.0)
+Bits 4 and 5 are set when the MACC is read as overflowed or when the full 52-bit value overflows/saturates.
 
 Byte 1
 * Bit 0 'AOVM' is the accumulator overflow clamp enable
