@@ -137,7 +137,7 @@ Byte 1
   * 1 = 2-bit left shift
   * 2 = 4-bit left shift
   * 3 = 8-bit right shift
-* Bits 7:6 'MAM' is the MAC accumulation shifter mode
+* Bits 7:6 'MASM' is the MAC accumulation shifter mode
   * 0 = 0 shift
   * 1 = 2-bit left shift (overrides MACl 24-bit right shift)
   * 2 = 4-bit left shift (overrides MACl 24-bit right shift)
