@@ -154,7 +154,7 @@ Byte 2
 This register is for interrupt handling. The XP100 uses a value of 0x30FF00 during programming.
 
 Byte 0 - interrupt flags
-* Set high by the hardware when there is an IRQ. Read back as zero if you set them (and the interrupt handler doesn't get called)
+* Set high by the hardware when there is an IRQ. Like a typical flag: clear-on-set (and the interrupt handler doesn't get called after clearing)
 * Bit 0 ARI1 interrupt flag
 * Bit 1 ARI1A interrupt flag
 * Bit 2 host interface interrupt flag
