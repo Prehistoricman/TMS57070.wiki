@@ -237,3 +237,8 @@ The hardware stack has 4 levels for storing return addresses of calls. TODO: Mov
 | XRD | 24 | External memory read register. This contains the contents of the last read from XMEM. |
 | HIR | 24 | Host interface register. The DSP sets this and it can be read out over the host interface. |
 | RPTC | 8 | Repeat counter. Used by the RPTK and RPTB instructions. |
+| COFF | 12 | Current CMEM circular addressing offset |
+| CCIRC | 12 | CMEM circular addressing region end address |
+| DOFF | 12 | Current DMEM circular addressing offset |
+| DCIRC | 12 | DMEM circular addressing region end address |
+| XOFF | >=16 | Current XMEM circular addressing offset |
