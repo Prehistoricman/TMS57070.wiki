@@ -131,7 +131,15 @@ Bits 4 and 5 are set when the MACC is read as overflowed or when the full 52-bit
 
 Byte 1
 * Bit 0 'AOVM' is the accumulator overflow clamp enable
-* Bit 2 is related to MAC overflow
+* Bits 1:3 'MRDM' determine the MAC output rounder mode
+  * 0 = round to 48 fractional bits
+  * 1 = round to 24 fractional bits
+  * 2 = round to 20 fractional bits
+  * 3 = round to 18 fractional bits
+  * 4 = round to 16 fractional bits
+  * 5 = round to 16 fractional bits
+  * 6 = round to 20 fractional bits (+ some offset)
+  * 7 = round to 20 fractional bits (+ some offset)
 * Bits 5:4 'MOSM' determine the MAC output shifter mode
   * 0 = 0 shift
   * 1 = 2-bit left shift
