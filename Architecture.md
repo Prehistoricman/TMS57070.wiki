@@ -139,7 +139,7 @@ Byte 1
   * 4 = round to 16 fractional bits
   * 5 = round to 16 fractional bits
   * 6 = round to 20 fractional bits (+ some offset)
-  * 7 = round to 20 fractional bits (+ some offset)
+  * 7 = round to 18 fractional bits (+ some offset)
 * Bits 5:4 'MOSM' determine the MAC output shifter mode
   * 0 = 0 shift
   * 1 = 2-bit left shift
