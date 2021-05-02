@@ -153,7 +153,9 @@ Byte 1
 
 Byte 2
 * Bit 0 'MOVM' is the MAC overflow clamp enable
-* Bit 3 'EXTMEM' change memory to be extended from DMEM to CMEM
+* Bit 3 'LGMEM' or 'EXTMEM'
+  * If EXT is 0: disable GMEM circular addressing
+  * If EXT is 1: change memory to be extended from DMEM to CMEM
 * Bit 4 'EXT' enables DMEM extension via GMEM
 * Bit 5 'LDMEM' disables DMEM circular addressing
 * Bit 7 'LCMEM' disables CMEM circular addressing
