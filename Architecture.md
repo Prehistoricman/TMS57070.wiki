@@ -158,6 +158,7 @@ Byte 2
   * If EXT is 1: change memory to be extended from DMEM to CMEM
 * Bit 4 'EXT' enables DMEM extension via GMEM
 * Bit 5 'LDMEM' disables DMEM circular addressing
+* Bit 6 swaps DMEM with GMEM
 * Bit 7 'LCMEM' disables CMEM circular addressing
 
 ### CR2
