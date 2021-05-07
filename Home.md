@@ -21,6 +21,7 @@ Here's an incomplete list of the products that used it:
 * Tascam DA-98 (multi-track recorder)
 * Tascam TM-D8000 (mixer)
 * Technics SX-KN1600, SX-KN1400, SX-KN2400 (keyboards)
+* Quasimidi Sirius (synthesizer)
 
 # Why?
 I got fascinated by this processor after finding it in the Digitech XP100 (which I learned about from being a Jack White fan). A specialised processor with a custom (and secret) instruction set is simply begging to be reverse-engineered.
