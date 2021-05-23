@@ -2,7 +2,7 @@
 Here you will find my documentation for this DSP. Almost all knowledge has been acquired through reverse-engineering, since there is no public user guide for this chip.
 
 # Summary
-The TMS57070 is a 24-bit fixed-point DSP designed by Texas Instruments in the late 90s and produced until the early 2000s. It was intended for audio filtering and effects. It has a unique host interface to the host processor, which is required due to there being no on-board ROM or flash. There are 4 memories: program memory (512 x 32-bit), data memory (256 x 24-bit), coefficient memory (256 x 24-bit), and general memory (256 x 24-bit).
+The TMS57070 is a 24-bit fixed-point DSP released by Texas Instruments (Japan) in the late 90s and produced until the early 2000s. It was marketed as a DASP, 'Digital Audio Signal Processor', intended for audio filtering and effects. It has a unique host interface to the host processor, which is required due to there being no on-board ROM or flash. There are 4 memories: program memory (512 x 32-bit), data memory (256 x 24-bit), coefficient memory (256 x 24-bit), and general memory (256 x 24-bit).
 
 Here's an incomplete list of the products that used it:
 * Allen&Heath PA series (mixer)
