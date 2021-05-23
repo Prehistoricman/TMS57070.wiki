@@ -25,6 +25,7 @@ Using the host interface, the host processor can:
 
 ### Processor
 The 57070 core is specified to run at a maximum clock of 25MHz (40ns). There are 4 x 24-bit control registers that can configure the internal and external memories, the serial IO format, and arithmetic modes. The instruction set is custom made by TI in Japan, with long 32-bit instructions containing up to 2 opcodes. There is a 4-stage pipeline and a hardware stack with a depth of 4. Single instruction and multi-instruction loops can be pipelined using the special repeat instructions.
+The IC is built on 0.65µm CMOS technology, utilising a 3.3V or 5V power supply.
 
 ### Debug
 There is a full JTAG port, as well as two emulation pins EMU0 and EMU1, and 4 test mode pins.
