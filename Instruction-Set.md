@@ -1,37 +1,37 @@
 # Instruction Description
 ## Overview
-As is common in DSPs, multiple instructions can be executed in a single cycle. In the case of the TMS57070, there are up to two opcodes per PMEM word. If there is a secondary instruction, it is executed first. In general, the primary instruction performs calculations and the secondary instruction transfers data. Data bus collisions appear to be impossible in this architecture, given that only the secondary instruction may write to memory.
+As is common in DSPs, multiple instructions can be executed in a single cycle. In the case of the TMS57070, there are up to two opcodes per PMEM word, and one PMEM word per cycle. If there is a secondary instruction, it is executed first. In general, the primary instruction performs calculations and the secondary instruction transfers data. Data bus collisions appear to be impossible in this architecture, given that only the secondary instruction may write to memory.
 
-The core first decodes the primary instruction and checks its two highest bits. With these, it determines if the opcode is < 0x80, >= 0x80 and < 0xC0, or >= 0xC0. Those 3 conditions make up the 1, 2, and 3 categories.
-Category 1 instructions have 1 primary and 1 secondary opcode. The secondary opcode uses a different instruction set to the primary one. Category 2 instructions have two primary opcodes. Category 3 instructions have a single primary opcode.
-For example, the unconditional jump has an opcode of 0xF0 and therefore is category 3 and cannot contain a secondary instruction.
+The core first decodes the primary instruction and checks its two highest bits. With these, it determines if the opcode is < 0x80, >= 0x80 and < 0xC0, or >= 0xC0. Those 3 conditions make up the 1, 2, and 3 classes.
+Class 1 instructions have 1 primary and 1 secondary opcode. The secondary opcode uses a different instruction set to the primary one. Class 2 instructions have two primary opcodes. Class 3 instructions have a single primary opcode.
+For example, the unconditional jump has an opcode of 0xF0 and therefore is class 3 and cannot contain a secondary instruction.
 
-|Primary opcode|Instruction category|
+|Primary opcode|Instruction class|
 |--------------|--------------------|
-| <= 0x7F | Category 1: two opcodes|
-| 0x80 - 0xBF | Category 2: two primary opcodes|
-| >= 0xC0 | Category 3: one primary opcode|
+| <= 0x7F | Class 1: two opcodes|
+| 0x80 - 0xBF | Class 2: two primary opcodes|
+| >= 0xC0 | Class 3: one primary opcode|
 
-In category 2, the first primary instruction is the same as the category 1 instruction with 0x80 subtracted from the opcode. For example, a primary opcode of 0xB9 performs the same operation as 0x39 (0xB9 - 0x80).
-The second primary instruction is the same as the category 1 instruction with 0x40 added to the opcode. For example, an instruction of 0xBE2C3013 has a second primary opcode of 0x2C which performs the same operation as 0x6C.
+In class 2, the first primary instruction is the same as the class 1 instruction with 0x80 subtracted from the opcode. For example, a primary opcode of 0xB9 performs the same operation as 0x39 (0xB9 - 0x80).
+The second primary instruction is the same as the class 1 instruction with 0x40 added to the opcode. For example, an instruction of 0xBE2C3013 has a second primary opcode of 0x2C which performs the same operation as 0x6C.
 
 ## Instruction word format
-Category 1:
-|-|Primary opcode|Primary arguments|Secondary opcode|Secondary arguments|Addressing|
-|-|--------------|-----------------|----------------|-------------------|----------|
-|bits|31:24      |23:22            |21:16           |15:14              |13:0|
+Class 1:
+|-|Primary opcode|Primary arguments|Secondary opcode|Secondary arguments|Addressing mode|Addressing/flags|
+|-|--------------|-----------------|----------------|-------------------|---------------|----------------|
+|bits|31:24      |23:22            |21:16           |15:14              |13:12          |11:0            |
 
-Category 2:
-|-|Primary opcode|Primary arguments|Primary 2 opcode|Primary 2 arguments|Addressing|
-|-|--------------|-----------------|----------------|-------------------|----------|
-|bits|31:24      |23:22            |21:16           |15:14              |13:0|
+Class 2:
+|-|Primary opcode|Primary arguments|Primary 2 opcode|Primary 2 arguments|Addressing mode|Addressing/flags|
+|-|--------------|-----------------|----------------|-------------------|---------------|----------------|
+|bits|31:24      |23:22            |21:16           |15:14              |13:12          |11:0            |
 
-Category 3:
+Class 3:
 |-|Primary opcode|Primary arguments/immediate value|
 |-|--------------|---------------------------------|
 |bits|31:24|23:0|
 
-It's hard to make any sort of generalisations about category 3 instructions as most of them load immediate data and thus don't have addressing.
+It's hard to make any sort of generalisations about class 3 instructions as most of them load immediate data and thus don't have addressing.
 
 ## Opcode map
 Where 'M' means MAC accumulator, 'A' means ALU accumulator, 'D' means DMEM, 'C' means CMEM, 'ixx' means immediate. Instructions marked ? are used in known programs, but the exact function is unknown.
