@@ -209,6 +209,11 @@ Byte 2
   * 3 = 16-bit
   * A wider bus results in faster reading from XMEM
 * The above two controls affect the total readable XMEM size
+* Bits 7:6 control the CAS timing
+  * 0 = tCP:20ns tCAS:20ns tRCD:40ns
+  * 1 = tCP:20ns tCAS:55ns tRCD:40ns
+  * 2 = tCP:20ns tCAS:75ns tRCD:80ns
+  * 3 = tCP:75ns tCAS:75ns tRCD:80ns
 
 ## Interrupt vectors
 | Vector | Address (hex) | Notes |
