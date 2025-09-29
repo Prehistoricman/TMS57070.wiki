@@ -1,4 +1,4 @@
-The Zoom ZFX-2 is a TI TMS57070 is disguise. It features a slightly different pinout and a scrambled bit ordering for PMEM. Since Zoom is a Japanese company and the TMS57070 came out of Japan, the people at TI were willing to make a custom variant specifically for Zoom.
+The Zoom ZFX-2 is a TI TMS57070 in disguise. It features a slightly different pinout and a scrambled bit ordering for PMEM. Since Zoom is a Japanese company and the TMS57070 came out of Japan, the people at TI were willing to make a custom variant specifically for Zoom.
 
 It's not clear what the differences are between the ZFX-2 and ZFX-2L. For my analysis, I looked at a ZFX-2L in a Zoom GFX-707. Some have said online that the ZFX-2L is a low-cost version of the ZFX-2. Perhaps the 2L is missing the I2C interface.
 
