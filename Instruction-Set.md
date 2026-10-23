@@ -59,4 +59,6 @@ Where 'M' means MAC accumulator, 'A' means ALU accumulator, 'D' means DMEM, 'C' 
 
 Primary instruction 1D with bit 23 set stores DMEM + GMEM into ACC, but with GMEM addressed by the DMEM address. This addition doesn't respect saturation logic, and doesn't set the overflow flag. I think this is weird enough that it's possible this instruction is not an intentional part of the design.
 
-Primary instruction 1F with bit 23 set does 1 step of a division algorithm. This instruction can be repeated 24 times to do a full divide.
+Primary instruction 1E with bit 22 set loads ACC1 with GMEM and ACC2 with DMEM. Both memories are addressed by the DMEM address (thus GOFF is ignored).
+
+Primary instruction 1F with bit 23 set does 1 step of a division algorithm, dividing ACC2:ACC1 by DMEM. This instruction can be repeated 24 times to do a full divide.
