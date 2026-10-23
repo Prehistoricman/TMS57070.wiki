@@ -259,3 +259,4 @@ The hardware stack has 4 levels for storing return addresses of calls. TODO: Mov
 | DOFF | 12 | Current DMEM circular addressing offset |
 | DCIRC | 12 | DMEM circular addressing region end address |
 | XOFF | >=16 | Current XMEM circular addressing offset |
+| GOFF | 12 | Current GMEM circular addressing offset |
