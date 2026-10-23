@@ -54,3 +54,9 @@ Where 'M' means MAC accumulator, 'A' means ALU accumulator, 'D' means DMEM, 'C' 
 |Dx|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub>PW</sub>|<sub>PW</sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|
 |Ex|<sub>RPTK</sub>|<sub></sub>|<sub>RPTK</sub>|<sub>RPTK</sub>|<sub>RPTB</sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub>RET</sub>|<sub></sub>|<sub>RETI</sub>|<sub></sub>|
 |Fx|<sub>JMP</sub>|<sub>JMP</sub>|<sub>JMP</sub>|<sub>JMP</sub>|<sub>JMP</sub>|<sub>JMP</sub>|<sub></sub>|<sub></sub>|<sub>CALL</sub>|<sub>CALL</sub>|<sub>CALL</sub>|<sub>CALL</sub>|<sub>CALL</sub>|<sub>CALL</sub>|<sub>CALL</sub>|<sub>CALL</sub>|
+
+## Oddities
+
+Primary instruction 1D with bit 23 set stores DMEM + GMEM into ACC, but with GMEM addressed by the DMEM address. This addition doesn't respect saturation logic, and doesn't set the overflow flag. I think this is weird enough that it's possible this instruction is not an intentional part of the design.
+
+Primary instruction 1F with bit 23 set does 1 step of a division algorithm. This instruction can be repeated 24 times to do a full divide.
