@@ -51,7 +51,7 @@ Where 'M' means MAC accumulator, 'A' means ALU accumulator, 'D' means DMEM, 'C' 
 |Ax|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|
 |Bx|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|
 |Cx|<sub></sub>|<sub>MOV i12, x</sub>|<sub>MOV i12, i12, DA</sub>|<sub>MOV i12, i12, DIR</sub>|<sub>MOV i12, i12, CA</sub>|<sub>MOV i12, i12, CIR</sub>|<sub>LRIAE i12, i12, CA</sub>|<sub>MOV i12, i12, DCIRC</sub>|<sub>MOV i12, i12, CCIRC</sub>|<sub></sub>|<sub>MOV i24, A</sub>|<sub>MOV i24, A</sub>|<sub>MOV i24, CR0</sub>|<sub>MOV i24, CR1</sub>|<sub>MOV i24, CR2</sub>|<sub>MOV i24, CR3</sub>|
-|Dx|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub>PW</sub>|<sub>PW</sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|
+|Dx|<sub></sub>|<sub></sub>|<sub>??</sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub>PW</sub>|<sub>PW</sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|
 |Ex|<sub>RPTK</sub>|<sub></sub>|<sub>RPTK</sub>|<sub>RPTK</sub>|<sub>RPTB</sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub></sub>|<sub>RET</sub>|<sub></sub>|<sub>RETI</sub>|<sub></sub>|
 |Fx|<sub>JMP</sub>|<sub>JMP</sub>|<sub>JMP</sub>|<sub>JMP</sub>|<sub>JMP</sub>|<sub>JMP</sub>|<sub></sub>|<sub></sub>|<sub>CALL</sub>|<sub>CALL</sub>|<sub>CALL</sub>|<sub>CALL</sub>|<sub>CALL</sub>|<sub>CALL</sub>|<sub>CALL</sub>|<sub>CALL</sub>|
 
@@ -62,3 +62,5 @@ Primary instruction 1D with bit 23 set stores DMEM + GMEM into ACC, but with GME
 Primary instruction 1E with bit 22 set loads ACC1 with GMEM and ACC2 with DMEM. Both memories are addressed by the DMEM address (thus GOFF is ignored).
 
 Primary instruction 1F with bit 23 set does 1 step of a division algorithm, dividing ACC2:ACC1 by DMEM. This instruction can be repeated 24 times to do a full divide.
+
+Primary instruction D2 appears to stop DSP execution when there's activity on the host interface. Needs more exploration.
