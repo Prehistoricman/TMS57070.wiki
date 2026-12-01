@@ -260,3 +260,4 @@ The hardware stack has 4 levels for storing return addresses of calls. TODO: Mov
 | DCIRC | 12 | DMEM circular addressing region end address |
 | XOFF | >=16 | Current XMEM circular addressing offset |
 | GOFF | 12 | Current GMEM circular addressing offset |
+| PUP | 32 | PMEM update word. Written by host interface and applied by the PW instruction. |
