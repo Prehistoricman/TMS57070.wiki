@@ -225,7 +225,9 @@ Byte 2
 | ARI2A | 04 | Serial audio input buffer on port 2 (pin AR2) ready (alternate) |
 | HIR | 05 | Host interface request interrupt |
 | INT1 | 06 | External interrupt 1 |
-| ??? | 09 | Last interrupt vector |
+| INT2 | 07 | External interrupt 2 (unconfirmed) |
+| INT3 | 08 | External interrupt 3 (unconfirmed) |
+| ??? | 09 | Last interrupt vector (might not be real) |
 
 Typically, a vector that is used will have a jump instruction on it to go to the interrupt handler. Any vector that is unused usually jumps to an infinite loop, but this is simply auto-generated code (and not necessary).
 
@@ -254,6 +256,7 @@ The hardware stack has 4 levels for storing return addresses of calls. TODO: Mov
 | XRD | 24 | External memory read register. This contains the contents of the last read from XMEM. |
 | HIR | 24 | Host interface register. The DSP sets this and it can be read out over the host interface. |
 | RPTC | 8 | Repeat counter. Used by the RPTK and RPTB instructions. |
+| RPTA | 12 | Repeat end address. Used by RPTB instruction. |
 | COFF | 12 | Current CMEM circular addressing offset |
 | CCIRC | 12 | CMEM circular addressing region end address |
 | DOFF | 12 | Current DMEM circular addressing offset |
