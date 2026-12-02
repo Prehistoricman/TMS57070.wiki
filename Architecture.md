@@ -86,7 +86,7 @@ The host interface accepts an 8-bit opcode and may take some number of arguments
 | 03     | CMEM word update | Any number of the following: 1 x 16-bit address, 1 x 24-bit data | |
 | 04     | Program PMEM and RESET | 4 x 24-bit control registers, then up to 512 x 32-bit words to write to PMEM | Not often used. |
 | 05     | Program CMEM and RESET | Up to 256 x 24-bit words to write to CMEM. | |
-| 08     | Appears to be a pause mode | None | Used in the Line6 POD. Mostly unexplored. Pause mode is exited upon further host interface activity. |
+| 08     | Enter pause mode | None | Used in the Line6 POD. DRAM is refreshed while paused. Pause mode is exited upon further host interface activity. |
 | 0C     | Program PMEM and wait | 4 x 24-bit control registers, then up to 512 x 32-bit words to write to PMEM | Typically used before 05 opcode. |
 | 0D     | Program CMEM and wait | Up to 256 x 24-bit words to write to CMEM | Not often used. |
 | 10     | Trigger host interface interrupt (HIR) | None | Application can do whatever it wants here, such as PMEM update or CMEM read-out. |
