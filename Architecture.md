@@ -227,13 +227,15 @@ Byte 2
 | INT1 | 06 | External interrupt 1 |
 | INT2 | 07 | External interrupt 2 (unconfirmed) |
 | INT3 | 08 | External interrupt 3 (unconfirmed) |
-| ??? | 09 | Last interrupt vector (might not be real) |
+| SW | 09 | Software interrupt vector |
 
 Typically, a vector that is used will have a jump instruction on it to go to the interrupt handler. Any vector that is unused usually jumps to an infinite loop, but this is simply auto-generated code (and not necessary).
 
 RESET counts as an interrupt, and therefore clears the FREE bit. Thus, the RESET vector usually jumps to an instruction that will set the FREE bit of CR2 and then an infinite loop. This is so that the DSP can sit in the loop when not servicing an interrupt and that loop can be interrupted.
 
 The alternative interrupts have an unknown purpose. They are related to the AR1 and AR2 buffers for sure, but arrive slightly earlier. Possibly one is buffer not empty and the other buffer full?
+
+The software interrupt is fired by primary instructions D6 and D7. I haven't seen any product use this feature.
 
 The hardware stack has 4 levels for storing return addresses of calls. TODO: Move this info because it's unrelated to interrupt vectors.
 
@@ -253,14 +255,17 @@ The hardware stack has 4 levels for storing return addresses of calls. TODO: Mov
 | AX1R & AX1L | 24 | Serial audio output registers, port 1, right and left. |
 | AX2R & AX2L | 24 | Serial audio output registers, port 2, right and left. |
 | AX3R & AX3L | 24 | Serial audio output registers, port 3, right and left. |
+| NOISE1 | 24 | LFSR noise source 1. Internally 25 bits with taps at bits 24 and 2. |
+| NOISE2 | 24 | LFSR noise source 2. Internally 29 bits with taps at bits 28 and 1. |
 | XRD | 24 | External memory read register. This contains the contents of the last read from XMEM. |
+| XOFF | 24 | Current XMEM circular addressing offset |
 | HIR | 24 | Host interface register. The DSP sets this and it can be read out over the host interface. |
 | RPTC | 8 | Repeat counter. Used by the RPTK and RPTB instructions. |
+| RPTS | 12 | Repeat start address. Used by RPTB instruction. |
 | RPTA | 12 | Repeat end address. Used by RPTB instruction. |
 | COFF | 12 | Current CMEM circular addressing offset |
 | CCIRC | 12 | CMEM circular addressing region end address |
 | DOFF | 12 | Current DMEM circular addressing offset |
 | DCIRC | 12 | DMEM circular addressing region end address |
-| XOFF | >=16 | Current XMEM circular addressing offset |
 | GOFF | 12 | Current GMEM circular addressing offset |
 | PUP | 32 | PMEM update word. Written by host interface and applied by the PW instruction. |
