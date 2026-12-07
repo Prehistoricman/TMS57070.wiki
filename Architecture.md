@@ -227,7 +227,7 @@ Byte 2
 | INT1 | 06 | External interrupt 1 |
 | INT2 | 07 | External interrupt 2 (unconfirmed) |
 | INT3 | 08 | External interrupt 3 (unconfirmed) |
-| SW | 09 | Software interrupt vector |
+| SW | 09 | Non-maskable software interrupt vector |
 
 Typically, a vector that is used will have a jump instruction on it to go to the interrupt handler. Any vector that is unused usually jumps to an infinite loop, but this is simply auto-generated code (and not necessary).
 
@@ -235,7 +235,7 @@ RESET counts as an interrupt, and therefore clears the FREE bit. Thus, the RESET
 
 The alternative interrupts have an unknown purpose. They are related to the AR1 and AR2 buffers for sure, but arrive slightly earlier. Possibly one is buffer not empty and the other buffer full?
 
-The software interrupt is fired by primary instructions D6 and D7. I haven't seen any product use this feature.
+The software interrupt is fired by primary instructions D6 and D7. It is non-maskable, and the interrupt handler fires immediately. I haven't seen any product use this feature.
 
 The hardware stack has 4 levels for storing return addresses of calls. TODO: Move this info because it's unrelated to interrupt vectors.
 
