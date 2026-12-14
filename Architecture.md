@@ -30,6 +30,17 @@ The IC is built on 0.65µm CMOS technology, utilising a 3.3V or 5V power supply.
 ### Debug
 There is a full JTAG port, as well as two emulation pins EMU0 and EMU1, and 4 test mode pins.
 
+# Clock
+The TMS57070 features a PLL clock multiplier on its input, and clock dividers for the DIV8 and DIV512 outputs.
+
+'1' in this table means the high voltage level of 3.3V or 5V.
+| CLKM0 | CLKM1 | Multiplication factor |
+|--|--|--|
+| 0 | 0 | 1x |
+| 1 | 0 | 2x |
+| 0 | 1 | 3x |
+| 1 | 1 | 1x, PLL bypass |
+
 # Memories
 TODO
 
