@@ -106,6 +106,8 @@ All bytes that are sent to and received from the DSP are in LSB-first format. In
 
 Bits 3 and 4 of the opcode mean "enter pause" and "fire HIR" respectively. They can be used in combination with the other opcodes.
 
+Bits 5 - 7 don't appear to do anything.
+
 # Processor
 ## Control registers
 Byte/bit position notation example:
